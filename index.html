@@ -1,0 +1,140 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5146d8">
+  <title>LAN UMKM — Login</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="login-body">
+
+  <main class="login-wrap">
+
+    <!-- BAGIAN BRAND -->
+    <section class="login-brand">
+      <div class="login-slideshow" aria-label="Suasana toko">
+        <img class="slide active" src="assets/toko-1.jpeg" alt="Interior toko minimarket">
+        <img class="slide" src="assets/toko-2.jpeg" alt="Rak produk dan area belanja toko">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow light">KASIR DIGITAL UNTUK USAHA</p>
+        <h1>LAN <span>UMKM</span></h1>
+        <p class="brand-copy">Belanja lebih mudah. Kelola toko lebih praktis.</p>
+        <div class="brand-shop-art" aria-hidden="true">🏪</div>
+      </div>    </section>
+
+    <!-- BAGIAN LOGIN -->
+    <section class="login-panel">
+
+      <div class="login-heading">
+        <span class="eyebrow">SELAMAT DATANG</span>
+        <h2>Masuk ke LAN UMKM</h2>
+        <p class="muted">Pilih akses sesuai kebutuhanmu.</p>
+      </div>
+
+      <!-- PILIH PERAN -->
+      <div class="role-switch">
+
+        <button
+          class="role-tab active"
+          data-role="customer"
+          type="button">
+          🛍️ Pelanggan
+        </button>
+
+        <button
+          class="role-tab"
+          data-role="admin"
+          type="button">
+          🔐 Admin
+        </button>
+
+      </div>
+
+      <!-- LOGIN PELANGGAN -->
+      <form id="customerLoginForm" class="login-form">
+
+        <div class="role-note">
+
+          <strong>Belanja sebagai pelanggan</strong>
+
+          <span>
+            Lihat katalog, pilih barang, lalu tunjukkan
+            QR pesanan kepada admin.
+          </span>
+
+        </div>
+
+        <button class="btn-primary full touch" type="submit">
+          Mulai Belanja →
+        </button>
+
+      </form>
+
+      <!-- LOGIN ADMIN -->
+      <form id="adminLoginForm" class="login-form" hidden>
+
+        <div class="role-note admin-note">
+
+          <strong>Akses pemilik toko</strong>
+
+          <span>
+            Masuk menggunakan akun Admin yang sudah
+            terdaftar di Supabase.
+          </span>
+
+        </div>
+
+        <label class="form-label" for="adminEmail">
+          Email Admin
+        </label>
+
+        <input
+          class="input-control"
+          id="adminEmail"
+          type="email"
+          placeholder="Masukkan email admin"
+          autocomplete="username"
+          required
+        >
+
+        <label class="form-label" for="adminPassword">
+          Password
+        </label>
+
+        <input
+          class="input-control"
+          id="adminPassword"
+          type="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button class="btn-primary full touch" type="submit">
+          Login sebagai Admin →
+        </button>
+
+      </form>
+
+      <p class="form-feedback" id="loginFeedback" role="status"></p>
+
+      <p class="login-footnote">
+        LAN UMKM · Toko Nana Yana · v2.0
+      </p>
+
+    </section>
+
+  </main>
+
+  <audio id="backgroundMusic" preload="none" loop></audio>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,473 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5146d8">
+
+  <title>LAN UMKM — Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body class="app-body">
+
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+      <div class="status-row">
+        <span id="liveClock" aria-label="Tanggal dan waktu WIB"></span>
+        <span>▮▮▮　◉　▰</span>
+      </div>
+
+      <div class="top-brand">
+
+        <div class="store-icon">🏪</div>
+
+        <div class="brand-copy">
+          <strong>LAN UMKM</strong>
+          <span id="headerStoreName">Toko Nana Yana</span>
+        </div>
+
+        <div class="online-status">
+          <span></span>
+          <small id="roleLabel">Pelanggan</small>
+        </div>
+
+        <button class="header-icon" id="logoutBtn" title="Keluar">
+          ↪
+        </button>
+
+      </div>
+
+      <!-- PENCARIAN -->
+      <div class="search-box">
+
+        <span>⌕</span>
+
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Cari barang..."
+        >
+
+        <button id="clearSearch" type="button">×</button>
+
+      </div>
+
+    </header>
+
+    <main class="main-content">
+
+      <!-- TOTAL TRANSAKSI -->
+      <section class="summary-card">
+
+        <div>
+          <span class="summary-label">Total Transaksi Hari Ini</span>
+
+          <strong id="todayTotal">Rp 0</strong>
+
+          <small class="success-text">
+            ● Siap melayani
+          </small>
+        </div>
+
+        <div class="summary-icon">📈</div>
+
+      </section>
+
+      <!-- KATALOG -->
+      <section id="homeSection">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>List Barang</h2>
+            <p class="muted">Pilih barang untuk transaksi</p>
+          </div>
+
+          <button class="text-button" id="showAllBtn">
+            Lihat Semua ›
+          </button>
+
+        </div>
+
+        <!-- KATEGORI -->
+        <div class="category-grid">
+
+          <button class="category-card active" data-category="Semua">
+            <span>▦</span>
+            <small>Semua</small>
+          </button>
+
+          <button class="category-card" data-category="Minuman">
+            <span>🥤</span>
+            <small>Minuman</small>
+          </button>
+
+          <button class="category-card" data-category="Makanan">
+            <span>🍜</span>
+            <small>Makanan</small>
+          </button>
+
+          <button class="category-card" data-category="Barang Lainnya">
+            <span>🎁</span>
+            <small>Barang Lainnya</small>
+          </button>
+
+        </div>
+
+        <!-- DAFTAR PRODUK -->
+        <div id="productList" class="product-list"></div>
+
+        <!-- KELOLA PRODUK ADMIN -->
+        <section class="panel admin-only hidden" id="adminProducts">
+
+          <div class="section-heading">
+            <h2>Kelola Produk</h2>
+
+            <button class="btn-small" id="addProductBtn">
+              ＋ Tambah
+            </button>
+          </div>
+
+          <p class="muted">
+            Tambahkan produk baru atau ubah produk yang tersedia.
+          </p>
+
+        </section>
+
+      </section>
+
+      <!-- HALAMAN TRANSAKSI -->
+      <section class="panel page-section hidden" id="transactionSection">
+
+        <div class="section-heading">
+          <h2>Keranjang Transaksi</h2>
+
+          <button class="text-button" id="emptyCartBtn">
+            Kosongkan
+          </button>
+        </div>
+
+        <p class="muted" id="cartCount">0 barang dipilih</p>
+
+        <div id="cartItems" class="cart-items">
+          <p class="empty-state">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="cart-total">
+          <span>Total Belanja</span>
+          <strong id="cartTotal">Rp 0</strong>
+        </div>
+
+        <label class="form-label">
+          Pembeli atas nama siapa?
+
+          <input
+            type="text"
+            id="buyerName"
+            placeholder="Masukkan nama pembeli"
+            maxlength="60"
+          >
+        </label>
+
+        <label class="form-label">
+          Uang dibayar
+
+          <input
+            type="number"
+            id="paidAmount"
+            placeholder="Contoh: 50000"
+            min="0"
+          >
+        </label>
+
+        <button class="btn-primary full touch" id="checkoutBtn">
+          Buat QR / Lanjut Bayar
+        </button>
+
+        <div class="receipt-lookup">
+          <h3>Scan struk / QR pesanan</h3>
+          <p class="muted">Pilih gambar QR untuk melihat status pesanan.</p>
+          <input type="file" id="receiptImageInput" accept="image/*" capture="environment">
+          <div id="receiptLookupResult" role="status"></div>
+        </div>
+
+      </section>
+
+      <!-- HALAMAN STOK -->
+      <section class="panel page-section hidden" id="stockSection">
+
+        <div class="section-heading">
+          <h2>Stok Barang</h2>
+          <span class="pill">Admin</span>
+        </div>
+
+        <div class="stock-summary" id="stockSummary"></div>
+        <button class="btn-primary full" id="addStockProductBtn" type="button">＋ Tambah Produk Baru</button>
+        <h3 class="stock-list-title">Daftar persediaan</h3>
+        <div id="stockList"></div>
+
+      </section>
+
+      <section class="panel page-section hidden" id="scanSection">
+        <span class="eyebrow">KHUSUS ADMIN</span><h2>Konfirmasi QR</h2>
+        <p class="muted scan-intro">Pindai QR pelanggan atau masukkan kode pesanan.</p>
+        <div class="scanner-card"><h3>📷 Pemindai kamera</h3><div id="qrReader"></div>
+          <button class="btn-outline full" id="startScannerBtn" type="button">Aktifkan Kamera</button>
+          <button class="text-button full" id="stopScannerBtn" type="button">Matikan kamera</button></div>
+        <div class="scanner-card"><label class="form-label" for="manualOrderId">ID / kode pesanan<input id="manualOrderId" placeholder="Masukkan ID transaksi"></label>
+          <button class="btn-primary full" id="confirmPaymentBtn" type="button">Konfirmasi Pesanan</button><p id="adminMessage" class="muted" role="status"></p></div>
+        <div class="section-heading"><h3>Pesanan menunggu</h3><button class="text-button" id="refreshOrdersBtn" type="button">Muat ulang</button></div><div id="pendingOrders"></div>
+      </section>
+
+      <!-- HALAMAN RIWAYAT -->
+      <section class="panel page-section hidden" id="historySection">
+
+        <div class="section-heading">
+          <h2>Riwayat Belanja</h2>
+
+          <button class="text-button" id="exportHistoryBtn">
+            Ekspor CSV
+          </button>
+        </div>
+
+        <div id="historyList">
+          <p class="empty-state">Belum ada transaksi lunas.</p>
+        </div>
+
+      </section>
+
+      <!-- HALAMAN PENGATURAN -->
+      <section class="panel page-section hidden" id="settingsSection">
+
+        <h2>Pengaturan Aplikasi</h2>
+
+        <div class="theme-card">
+          <div class="theme-card-heading">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span>
+              <strong>Tampilan aplikasi</strong>
+              <small>Pilih tema yang nyaman</small>
+            </span>
+          </div>
+          <div class="theme-options" role="group" aria-label="Pilih tema tampilan">
+            <button type="button" class="theme-option" data-theme="light" aria-pressed="false">☀ Terang</button>
+            <button type="button" class="theme-option" data-theme="dark" aria-pressed="false">☾ Gelap</button>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-heading"><span class="theme-icon">🖼️</span><span><strong>Latar belakang</strong><small>Pilih suasana aplikasi</small></span></div>
+          <div class="background-options" role="group" aria-label="Pilih latar belakang">
+            <button type="button" data-background="pastel-1"><i class="swatch pastel-one"></i><span>Pastel 1</span></button>
+            <button type="button" data-background="pastel-2"><i class="swatch pastel-two"></i><span>Pastel 2</span></button>
+            <button type="button" data-background="pastel-3"><i class="swatch pastel-three"></i><span>Pastel 3</span></button>
+            <button type="button" data-background="shop-1"><i class="swatch shop-one"></i><span>Toko 1</span></button>
+            <button type="button" data-background="shop-2"><i class="swatch shop-two"></i><span>Toko 2</span></button>
+          </div>
+        </div>
+        <div class="theme-card">
+          <div class="theme-card-heading"><span class="theme-icon">🎵</span><span><strong>Musik latar</strong><small>Audio mulai setelah diputar</small></span></div>
+          <label class="form-label" for="musicSelect">Pilih instrumen</label>
+          <select id="musicSelect" class="setting-select">
+            <option value="drop-dead">Drop Dead Instrumen — Olivia Rodrigo</option>
+            <option value="stay">Stay Instrumen — Blackpink</option>
+            <option value="birds-of-a-feather">Birds of a Feather Instrumen — Billie Eilish</option>
+          </select>
+          <div class="music-actions"><button type="button" class="btn-outline" id="musicToggle">▶ Putar musik</button><span id="musicStatus" class="muted" aria-live="polite">Musik dijeda</span></div>
+        </div>
+        <div class="account-actions">
+          <a class="btn-outline" href="index.html">Ganti Akun</a>
+          <button class="btn-primary" id="settingsLogoutBtn" type="button">Log Out</button>
+        </div>
+
+        <label class="form-label admin-only hidden">
+          Nama Toko
+          <input type="text" id="settingStoreName">
+        </label>
+
+        <label class="form-label admin-only hidden">
+          Alamat / Catatan Struk
+          <textarea id="settingStoreNote" rows="3"></textarea>
+        </label>
+
+        <label class="form-label admin-only hidden">
+          Nama Kasir / Admin
+          <input type="text" id="settingCashier">
+        </label>
+
+        <button class="btn-primary full admin-only hidden" id="saveSettingsBtn">
+          Simpan Pengaturan
+        </button>
+
+        <button class="btn-outline full admin-only hidden" id="resetDataBtn">
+          Reset Data Demo
+        </button>
+
+      </section>
+
+    </main>
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="bottom-nav">
+
+      <button class="nav-item active" data-page="home">
+        <span>⌂</span>
+        <small>Beranda</small>
+      </button>
+
+      <button class="nav-item customer-only" data-page="transaction">
+        <span>▤</span>
+        <small>Keranjang</small>
+      </button>
+      <button class="nav-item customer-only" data-page="settings"><span>⚙</span><small>Pengaturan</small></button>
+
+      <button class="nav-item admin-only hidden" data-page="stock">
+        <span>▣</span>
+        <small>Stok</small>
+      </button>
+
+      <button class="nav-item admin-only hidden" data-page="history">
+        <span>▧</span>
+        <small>Riwayat</small>
+      </button>
+      <button class="nav-item admin-only hidden" data-page="scan"><span>▦</span><small>Scan</small></button>
+
+      <button class="nav-item admin-only hidden" data-page="settings">
+        <span>⚙</span>
+        <small>Pengaturan</small>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <audio id="backgroundMusic" preload="none" loop></audio>
+
+  <!-- POPUP QR -->
+  <dialog id="paymentDialog" class="app-dialog">
+
+    <div class="dialog-heading">
+      <h2>QR Transaksi</h2>
+      <button data-close="paymentDialog">×</button>
+    </div>
+
+    <p class="muted center">
+      Tunjukkan QR ini kepada admin.
+    </p>
+
+    <div id="qrCode" class="qr-holder"></div>
+
+    <strong id="qrOrderId" class="order-id"></strong>
+
+    <h2 id="qrAmount" class="center"></h2>
+
+    <p class="center muted">
+      MENUNGGU KONFIRMASI
+    </p>
+
+    <button class="btn-outline full" id="copyOrderBtn">
+      Salin ID Transaksi
+    </button>
+
+    <button class="btn-primary full" data-close="paymentDialog">
+      Selesai
+    </button>
+
+  </dialog>
+
+  <!-- POPUP KONFIRMASI ADMIN -->
+  <dialog id="adminDialog" class="app-dialog">
+
+    <div class="dialog-heading">
+      <h2>Konfirmasi Pembayaran</h2>
+      <button data-close="adminDialog">×</button>
+    </div>
+
+    <p class="muted">Pemindai tersedia di menu Scan.</p>
+
+  </dialog>
+
+  <!-- POPUP STRUK -->
+  <dialog id="receiptDialog" class="app-dialog">
+
+    <div class="dialog-heading">
+      <h2>Struk Digital</h2>
+      <button data-close="receiptDialog">×</button>
+    </div>
+
+    <div id="receiptContent" class="receipt-paper"></div>
+
+    <button class="btn-primary full" id="printReceiptBtn">
+      Cetak / Simpan PDF
+    </button>
+
+    <button class="btn-outline full" id="shareReceiptBtn">
+      Bagikan Struk
+    </button>
+
+  </dialog>
+
+  <!-- POPUP PRODUK -->
+  <dialog id="productDialog" class="app-dialog">
+
+    <div class="dialog-heading">
+      <h2 id="productDialogTitle">Tambah Produk</h2>
+      <button data-close="productDialog">×</button>
+    </div>
+
+    <form id="productForm">
+
+      <input type="hidden" id="editProductId">
+
+      <label class="form-label">
+        Nama Produk
+        <input id="productName" required>
+      </label>
+
+      <label class="form-label">
+        Kategori
+        <select id="productCategory">
+          <option>Minuman</option>
+          <option>Makanan</option>
+          <option>Barang Lainnya</option>
+        </select>
+      </label>
+
+      <label class="form-label">
+        Harga
+        <input id="productPrice" type="number" min="0" required>
+      </label>
+
+      <label class="form-label">
+        Stok
+        <input id="productStock" type="number" min="0" required>
+      </label>
+
+      <label class="form-label">
+        Ikon Produk
+        <input id="productEmoji" placeholder="🛍️">
+      </label>
+
+      <button class="btn-primary full" type="submit">
+        Simpan Produk
+      </button>
+
+    </form>
+
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
